@@ -1,4 +1,7 @@
-export const defaultFormConfig ={
+import type { defaultFormConfig } from "../types/types.js";
+
+
+export const objFormConfig: defaultFormConfig ={
     inputSelector: ".popup__input",
     submitButtonSelector: ".popup__button",
     inactiveButtonClass: "popup__button_disabled",
