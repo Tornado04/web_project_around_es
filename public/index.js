@@ -111,4 +111,3 @@ initialCards.forEach((cardDataObject) => {
 });
 setEventListeners(profileModal);
 setEventListeners(newCardModal);
-//# sourceMappingURL=index.js.map

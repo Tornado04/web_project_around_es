@@ -8,4 +8,3 @@ export class Card {
         this.handleCardClick = handleCardClick;
     }
 }
-//# sourceMappingURL=Card.js.map

@@ -5,4 +5,3 @@ export function getElement(selector, root = document) {
     }
     return element;
 }
-//# sourceMappingURL=utils.js.map

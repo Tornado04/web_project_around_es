@@ -44,4 +44,3 @@ export function resetValidationForm(modal) {
     inputs.forEach((input) => hideInputError(input, modal));
     toggleButtonState(inputs, getBtnElement(modal));
 }
-//# sourceMappingURL=validate.js.map
