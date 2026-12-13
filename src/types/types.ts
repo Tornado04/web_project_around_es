@@ -1,4 +1,9 @@
 
+export interface CardData{
+    name: string;
+    link: string
+}
+
 export interface FormValidationConfig{
     inputSelector: string,
     submitButtonSelector: string,
@@ -7,7 +12,3 @@ export interface FormValidationConfig{
     errorClass: string
 }
 
-export interface CardData{
-    name: string;
-    link: string
-}

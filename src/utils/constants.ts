@@ -2,17 +2,44 @@
 import type { FormValidationConfig } from "../types/types.js";
 
 
-export const defaultFormConfig: FormValidationConfig ={
-    inputSelector: ".popup__input",
-    submitButtonSelector: ".popup__button",
-    inactiveButtonClass: "popup__button_disabled",
-    inputErrorClass: "popup__input_type_error",
-    errorClass: "popup__error_visible"
+export const defaultFormConfig: FormValidationConfig = {
+  inputSelector: ".popup__input",
+  submitButtonSelector: ".popup__button",
+  inactiveButtonClass: "popup__button_disabled",
+  inputErrorClass: "popup__input_type_error",
+  errorClass: "popup__error_visible"
 }
 
-export const selectors ={
-    cardsContainer:".cards__list",
-    cardTemplate:"#card-list-templeate",    
+export const generalSelectors = {
+  cardsListContainer : ".cards__list", 
+  cardListTemplate: "#card-list-templeate"  
+}
+
+export const profileSelectors = {
+  profileEditBtn : ".profile__edit-button",
+  profileModal : "#edit-popup",
+  profileTitle : ".profile__title",
+  profileDescription : ".profile__description",
+  profileCloseBtn : ".popup__close",
+  profileInputName : ".popup__input_type_name",
+  profileInputDesc : ".popup__input_type_description"
+}
+
+export const newCardSelectors = {
+  newCardAddBtn : ".profile__add-button",
+  newCardModal : "#new-card-popup",
+  newCardCloseBtn : ".popup__close",
+  newCardSaveBtn : ".popup__button",
+  newCardForm : "#new-card-form",
+  newCardUrlInput : ".popup__input_type_url",
+  newCardNameInput : ".popup__input_type_card-name"
+}
+
+export const viewModalSelectors = {
+  viewModal : "#image-popup",
+  viewModalImage : ".popup__image",
+  viewModalCaption : ".popup__caption",
+  viewModalCloseBtn : ".popup__close",
 }
 
 export const initialCards = [
