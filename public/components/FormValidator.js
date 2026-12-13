@@ -1,10 +1,10 @@
 // Clase FormValidator
-class FormValidator {
+export class FormValidator {
     validationConfig;
     form;
     inputs;
     submitButton;
-    validationEnabled = false;
+    // private validationEnabled: boolean = false;
     constructor(validationConfig, form) {
         this.validationConfig = validationConfig;
         this.form = form;
@@ -38,7 +38,7 @@ class FormValidator {
     }
     setEventListeners() {
         this.inputs.forEach((input) => {
-            input.addEventListener("input", (evt) => {
+            input.addEventListener("input", () => {
                 this.checkInputValidity(input);
                 this.toggleButtonState();
             });
@@ -49,11 +49,11 @@ class FormValidator {
         this.toggleButtonState();
     }
     enableValidation() {
-        if (!this.validationEnabled) {
-            this.setEventListeners();
-            this.validationEnabled = true;
-        }
-        this.resetValidationForm();
+        this.setEventListeners();
+        // if(!this.validationEnabled){
+        //     this.setEventListeners();
+        //     this.validationEnabled = true;
+        // }
+        // this.resetValidationForm();
     }
 }
-export {};
