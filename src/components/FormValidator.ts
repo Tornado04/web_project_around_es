@@ -1,3 +1,6 @@
+
+// Clase FormValidator
+
 import type { FormValidationConfig } from "../types/types.js";
 
 class FormValidator{
