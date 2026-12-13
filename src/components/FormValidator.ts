@@ -39,11 +39,6 @@ class FormValidator{
 
     private checkInputValidity(input: HTMLInputElement):void{
         !input.validity.valid ? this.showInputError(input) : this.hideInputError(input);
-        // if (!input.validity.valid) {
-        //     this.showInputError(input);
-        // } else {
-        //     this.hideInputError(input);
-        // }    
     }
 
     public setEventListeners():void {

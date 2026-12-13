@@ -1,3 +1,4 @@
+// Clase FormValidator
 class FormValidator {
     validationConfig;
     form;
@@ -34,11 +35,6 @@ class FormValidator {
     }
     checkInputValidity(input) {
         !input.validity.valid ? this.showInputError(input) : this.hideInputError(input);
-        // if (!input.validity.valid) {
-        //     this.showInputError(input);
-        // } else {
-        //     this.hideInputError(input);
-        // }    
     }
     setEventListeners() {
         this.inputs.forEach((input) => {
