@@ -3,10 +3,10 @@
 
 import type { FormValidationConfig } from "../types/types.js";
 
-class FormValidator{
+export class FormValidator{
     private inputs: HTMLInputElement[];
     private submitButton: HTMLButtonElement;
-    private validationEnabled: boolean = false;
+    // private validationEnabled: boolean = false;
     
     constructor(private validationConfig: FormValidationConfig, private form: HTMLFormElement){
         this.inputs = Array.from(form.querySelectorAll<HTMLInputElement>(validationConfig.inputSelector));
@@ -41,9 +41,9 @@ class FormValidator{
         !input.validity.valid ? this.showInputError(input) : this.hideInputError(input);
     }
 
-    public setEventListeners():void {
+    private setEventListeners():void {
         this.inputs.forEach((input) => {
-            input.addEventListener("input", (evt: Event)=> {
+            input.addEventListener("input", ()=> {
             this.checkInputValidity(input);
             this.toggleButtonState();
             }); 
@@ -56,11 +56,12 @@ class FormValidator{
     }
 
     public enableValidation(): void{
-        if(!this.validationEnabled){
-            this.setEventListeners();
-            this.validationEnabled = true;
-        }
-        this.resetValidationForm();
+        this.setEventListeners();
+        // if(!this.validationEnabled){
+        //     this.setEventListeners();
+        //     this.validationEnabled = true;
+        // }
+        // this.resetValidationForm();
     }
 
 }

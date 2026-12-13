@@ -1,6 +1,7 @@
 
-import type { FormValidationConfig } from "../types/types.js";
+// Constantes
 
+import type { FormValidationConfig } from "../types/types.js";
 
 export const defaultFormConfig: FormValidationConfig = {
   inputSelector: ".popup__input",

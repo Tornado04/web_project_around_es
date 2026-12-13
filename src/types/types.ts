@@ -1,4 +1,6 @@
 
+// Tipos e Interfaces
+
 export interface CardData{
     name: string;
     link: string
