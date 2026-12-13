@@ -57,11 +57,6 @@ export class FormValidator{
 
     public enableValidation(): void{
         this.setEventListeners();
-        // if(!this.validationEnabled){
-        //     this.setEventListeners();
-        //     this.validationEnabled = true;
-        // }
-        // this.resetValidationForm();
     }
 
 }

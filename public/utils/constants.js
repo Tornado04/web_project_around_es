@@ -6,33 +6,62 @@ export const defaultFormConfig = {
     inputErrorClass: "popup__input_type_error",
     errorClass: "popup__error_visible"
 };
-export const generalSelectors = {
-    cardsListContainer: ".cards__list",
-    cardListTemplate: "#card-list-templeate"
+export const APP = {
+    selectors: {
+        cardsListContainer: ".cards__list",
+        cardListTemplate: "#card-list-templeate"
+    },
+    classes: {}
 };
-export const profileSelectors = {
-    profileEditBtn: ".profile__edit-button",
-    profileModal: "#edit-popup",
-    profileTitle: ".profile__title",
-    profileDescription: ".profile__description",
-    profileCloseBtn: ".popup__close",
-    profileInputName: ".popup__input_type_name",
-    profileInputDesc: ".popup__input_type_description"
+export const PROFILE = {
+    selectors: {
+        modal: "#edit-popup",
+        editBtn: ".profile__edit-button",
+        title: ".profile__title",
+        description: ".profile__description",
+        closeBtn: ".popup__close",
+        inputName: ".popup__input_type_name",
+        inputDesc: ".popup__input_type_description"
+    },
+    classes: {}
 };
-export const newCardSelectors = {
-    newCardAddBtn: ".profile__add-button",
-    newCardModal: "#new-card-popup",
-    newCardCloseBtn: ".popup__close",
-    newCardSaveBtn: ".popup__button",
-    newCardForm: "#new-card-form",
-    newCardUrlInput: ".popup__input_type_url",
-    newCardNameInput: ".popup__input_type_card-name"
+export const NEW_CARD = {
+    selectors: {
+        addBtn: ".profile__add-button",
+        modal: "#new-card-popup",
+        closeBtn: ".popup__close",
+        saveBtn: ".popup__button",
+        form: "#new-card-form",
+        inputUrl: ".popup__input_type_url",
+        inputName: ".popup__input_type_card-name"
+    },
+    classes: {}
 };
-export const viewModalSelectors = {
-    viewModal: "#image-popup",
-    viewModalImage: ".popup__image",
-    viewModalCaption: ".popup__caption",
-    viewModalCloseBtn: ".popup__close",
+export const CARD = {
+    selectors: {
+        image: ".card__image",
+        title: ".card__title",
+        likeBtn: ".card__like-button",
+        deleteBtn: ".card__delete-button",
+    },
+    classes: {
+        likeBtn: "card__like-button_is-active"
+    }
+};
+export const VIEW_MODAL = {
+    selectors: {
+        modal: "#image-popup",
+        image: ".popup__image",
+        caption: ".popup__caption",
+        closeBtn: ".popup__close",
+    },
+    classes: {}
+};
+export const POPUP = {
+    selectors: {},
+    classes: {
+        opened: "popup_is-opened"
+    }
 };
 export const initialCards = [
     {

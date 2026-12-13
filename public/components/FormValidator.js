@@ -50,10 +50,5 @@ export class FormValidator {
     }
     enableValidation() {
         this.setEventListeners();
-        // if(!this.validationEnabled){
-        //     this.setEventListeners();
-        //     this.validationEnabled = true;
-        // }
-        // this.resetValidationForm();
     }
 }
