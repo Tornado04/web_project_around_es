@@ -5,7 +5,7 @@ import { popup } from "../utils/selectors";
 export class Popup{
     protected popup!: HTMLElement;
 
-    constructor(protected selector: string){
+    constructor(selector: string){
         this.popup = document.querySelector(selector) as HTMLElement;
     }
 

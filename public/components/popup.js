@@ -1,10 +1,8 @@
 // Clase Popup
 import { popup } from "../utils/selectors";
 export class Popup {
-    selector;
     popup;
     constructor(selector) {
-        this.selector = selector;
         this.popup = document.querySelector(selector);
     }
     open() {

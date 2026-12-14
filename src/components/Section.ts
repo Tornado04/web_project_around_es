@@ -30,6 +30,6 @@ export class Section<T> {
   }
 
   public addItem(element: HTMLElement): void {
-    this.container.append(element);
+    this.container.prepend(element);
   }
 }

@@ -25,7 +25,6 @@ export class PopupWithImage extends Popup{
             this.image.alt = "Sin título";
             this.image.src = "./images/placeholder.jpg";
         }
-
         super.open();
     }
 }
