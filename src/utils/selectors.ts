@@ -43,7 +43,7 @@ export const card = {
     deleteBtn : ".card__delete-button",
   },
   classes : {
-    likeBtn : "card__like-button_is-active"
+    liked : "card__like-button_is-active"
   }
 }
 
