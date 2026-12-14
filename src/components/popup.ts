@@ -26,9 +26,8 @@ export class Popup{
     }
 
     public setEventListeners():void{
-        const popupCloseBtn = this.popup.querySelector(popup.selectors.closeBtn) as HTMLButtonElement;
-        
-        popupCloseBtn.addEventListener("click", () => {this.close()});
+        const popupCloseBtn = this.popup.querySelector(popup.selectors.closeBtn) as HTMLButtonElement;        
+        popupCloseBtn.addEventListener("click", () => {this.close()});        
         
         this.popup.addEventListener("click", (evt: MouseEvent) => {
             if (evt.target === evt.currentTarget) {
