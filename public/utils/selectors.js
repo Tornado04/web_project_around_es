@@ -41,17 +41,22 @@ export const card = {
         liked: "card__like-button_is-active"
     }
 };
-export const viewModal = {
+// export const viewModal = {
+//   selectors : {
+//     modal : "#image-popup",
+//     image : ".popup__image",
+//     caption : ".popup__caption",
+//     closeBtn : ".popup__close",
+//   },
+//   classes : {}
+// }
+export const popup = {
     selectors: {
         modal: "#image-popup",
         image: ".popup__image",
         caption: ".popup__caption",
         closeBtn: ".popup__close",
     },
-    classes: {}
-};
-export const popup = {
-    selectors: {},
     classes: {
         opened: "popup_is-opened"
     }
