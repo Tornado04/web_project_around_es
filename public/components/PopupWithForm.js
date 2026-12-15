@@ -17,7 +17,6 @@ export class PopupWithForm extends Popup {
     handleSubmit = (evt) => {
         evt.preventDefault();
         this.handleFormSubmit(this.getInputValues());
-        this.element.reset();
     };
     getInputValues() {
         const formValues = {};
@@ -27,5 +26,7 @@ export class PopupWithForm extends Popup {
         return formValues;
     }
     close() {
+        this.element.reset();
+        super.close();
     }
 }
