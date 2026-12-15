@@ -19,7 +19,7 @@ export interface CardData{
     link: string
 }
 
-export interface dataUser {
+export interface UserData{
   name: string;
   title: string;
 }
