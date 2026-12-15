@@ -32,19 +32,13 @@ export class Card {
         const cardDeleteBtn = this.element.querySelector(card.selectors.deleteBtn);
         const cardImageElement = this.element.querySelector(card.selectors.image);
         cardLikeBtn.addEventListener("click", () => {
-            this.handleLikeClick(cardLikeBtn);
+            cardLikeBtn.classList.toggle(card.classes.liked);
         });
         cardDeleteBtn.addEventListener("click", () => {
-            this.handleRemoveCard();
+            this.element.remove();
         });
         cardImageElement.addEventListener("click", () => {
             this.handleCardClick({ name: this.name, link: this.link });
         });
     }
-    handleLikeClick = (likeBtn) => {
-        likeBtn.classList.toggle(card.classes.liked);
-    };
-    handleRemoveCard = () => {
-        this.element.remove();
-    };
 }

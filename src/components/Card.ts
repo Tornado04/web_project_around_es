@@ -45,23 +45,15 @@ export class Card{
         const cardImageElement = this.element.querySelector(card.selectors.image) as HTMLImageElement;
 
         cardLikeBtn.addEventListener("click", () => {
-            this.handleLikeClick(cardLikeBtn);
+            cardLikeBtn.classList.toggle(card.classes.liked);
         });
 
         cardDeleteBtn.addEventListener("click", () => {
-            this.handleRemoveCard();
+            this.element.remove();
         });
 
         cardImageElement.addEventListener("click", () => {
-            this.handleCardClick({name : this.name,link : this.link})
+            this.handleCardClick({name : this.name,link : this.link});
         });
     }
-
-    private handleLikeClick = (likeBtn: HTMLButtonElement):void =>{
-        likeBtn.classList.toggle(card.classes.liked);
-    }
-    private handleRemoveCard = ():void => {
-        this.element.remove();
-    }
-
 }
