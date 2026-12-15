@@ -1,7 +1,7 @@
 
 // Clase PopupWithForm
 
-import { Popup } from "./Popup.js";
+import { Popup } from "./Popup";
 
 export class PopupWithForm extends Popup{
 
