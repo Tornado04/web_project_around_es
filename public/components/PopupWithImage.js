@@ -7,7 +7,7 @@ export class PopupWithImage extends Popup {
     constructor(selector) {
         super(selector);
         this.image = this.popup.querySelector(popup.selectors.image);
-        this.caption = this.popup.querySelector(popup.selectors.caption);
+        this.caption = this.popup.querySelector(popup.selectors.imageCaption);
     }
     open(carData) {
         this.image.alt = carData?.name || "Sin título";

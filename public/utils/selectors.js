@@ -2,31 +2,9 @@
 export const app = {
     selectors: {
         cardsListContainer: ".cards__list",
-        cardListTemplate: "#card-list-templeate"
-    },
-    classes: {}
-};
-export const profile = {
-    selectors: {
-        modal: "#edit-popup",
+        cardListTemplate: "#card-list-templeate",
         editBtn: ".profile__edit-button",
-        title: ".profile__title",
-        description: ".profile__description",
-        closeBtn: ".popup__close",
-        inputName: ".popup__input_type_name",
-        inputDesc: ".popup__input_type_description"
-    },
-    classes: {}
-};
-export const newCard = {
-    selectors: {
         addBtn: ".profile__add-button",
-        modal: "#new-card-popup",
-        closeBtn: ".popup__close",
-        saveBtn: ".popup__button",
-        form: "#new-card-form",
-        inputUrl: ".popup__input_type_url",
-        inputName: ".popup__input_type_card-name"
     },
     classes: {}
 };
@@ -41,21 +19,24 @@ export const card = {
         liked: "card__like-button_is-active"
     }
 };
-// export const viewModal = {
-//   selectors : {
-//     modal : "#image-popup",
-//     image : ".popup__image",
-//     caption : ".popup__caption",
-//     closeBtn : ".popup__close",
-//   },
-//   classes : {}
-// }
 export const popup = {
     selectors: {
-        modal: "#image-popup",
-        image: ".popup__image",
-        caption: ".popup__caption",
+        form: ".popup__form",
+        inputs: ".popup__input",
         closeBtn: ".popup__close",
+        imagePopup: "#image-popup",
+        image: ".popup__image",
+        imageCaption: ".popup__caption",
+        profilePopup: "#edit-popup",
+        profileTitle: ".profile__title",
+        profileDescription: ".profile__description",
+        profileInputName: ".popup__input_type_name",
+        profileInputDesc: ".popup__input_type_description",
+        newCardPopup: "#new-card-popup",
+        saveBtn: ".popup__button",
+        newCardForm: "#new-card-form",
+        newCardInputUrl: ".popup__input_type_url",
+        newCardInputName: ".popup__input_type_card-name"
     },
     classes: {
         opened: "popup_is-opened"

@@ -12,7 +12,7 @@ export class PopupWithImage extends Popup{
     constructor(selector: string){
         super(selector);
         this.image = this.popup.querySelector(popup.selectors.image) as HTMLImageElement;
-        this.caption = this.popup.querySelector(popup.selectors.caption) as HTMLElement;
+        this.caption = this.popup.querySelector(popup.selectors.imageCaption) as HTMLElement;
     }
 
     public open(carData?: CardData): void {        
