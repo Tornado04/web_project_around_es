@@ -24,6 +24,19 @@ const profileModal = new PopupWithForm(popup.selectors.profilePopup, (formValues
     profileModal.close();
 });
 profileModal.setEventListeners();
+const validationFormProfile = new FormValidator(defaultFormConfig, profileModal['element']);
+validationFormProfile.enableValidation();
+profileEditBtn.addEventListener("click", () => {
+    validationFormProfile.resetValidationForm();
+    profileModal.open();
+    // const currentName = profileTitle.textContent || "";
+    // const currentDescription = profileDesc.textContent || "";
+    // profileModal.open();
+    // const nameInput = document.querySelector<HTMLInputElement>(popup.selectors.profileInputName);
+    // const descriptionInput = document.querySelector<HTMLInputElement>(popup.selectors.profileInputDesc);
+    // if (nameInput) nameInput.value = currentName;
+    // if (descriptionInput) descriptionInput.value = currentDescription;
+});
 const newCardModal = new PopupWithForm(popup.selectors.newCardPopup, (formValues) => {
     const newCardData = {
         name: formValues.name || "",
@@ -35,21 +48,9 @@ const newCardModal = new PopupWithForm(popup.selectors.newCardPopup, (formValues
     newCardModal.close();
 });
 newCardModal.setEventListeners();
-const validationFormProfile = new FormValidator(defaultFormConfig, profileModal['element']);
-validationFormProfile.enableValidation();
 const validationFormNewCard = new FormValidator(defaultFormConfig, newCardModal['element']);
 validationFormNewCard.enableValidation();
-profileEditBtn.addEventListener("click", () => {
-    const currentName = profileTitle.textContent || "";
-    const currentDescription = profileDesc.textContent || "";
-    profileModal.open();
-    const nameInput = document.querySelector(popup.selectors.profileInputName);
-    const descriptionInput = document.querySelector(popup.selectors.profileInputDesc);
-    if (nameInput)
-        nameInput.value = currentName;
-    if (descriptionInput)
-        descriptionInput.value = currentDescription;
-});
 newCardAddBtn.addEventListener("click", () => {
+    validationFormNewCard.resetValidationForm();
     newCardModal.open();
 });
