@@ -1,10 +1,11 @@
 // Implementación index.ts
-import { card, popup } from "./utils/selectors.js";
+import { card, popup, defaultFormConfig } from "./utils/selectors.js";
 import { Section } from "./components/Section.js";
-import { initialCards, profileTitle, profileDesc } from "./utils/constants.js";
+import { initialCards, profileTitle, profileDesc, profileEditBtn, newCardAddBtn } from "./utils/constants.js";
 import { Card } from "./components/Card.js";
 import { PopupWithImage } from "./components/PopupWithImage.js";
 import { PopupWithForm } from "./components/PopupWithForm.js";
+import { FormValidator } from "./components/FormValidator.js";
 const cardSection = new Section({
     items: initialCards,
     renderer: (cardData) => {
@@ -34,3 +35,21 @@ const newCardModal = new PopupWithForm(popup.selectors.newCardPopup, (formValues
     newCardModal.close();
 });
 newCardModal.setEventListeners();
+const validationFormProfile = new FormValidator(defaultFormConfig, profileModal['element']);
+validationFormProfile.enableValidation();
+const validationFormNewCard = new FormValidator(defaultFormConfig, newCardModal['element']);
+validationFormNewCard.enableValidation();
+profileEditBtn.addEventListener("click", () => {
+    const currentName = profileTitle.textContent || "";
+    const currentDescription = profileDesc.textContent || "";
+    profileModal.open();
+    const nameInput = document.querySelector(popup.selectors.profileInputName);
+    const descriptionInput = document.querySelector(popup.selectors.profileInputDesc);
+    if (nameInput)
+        nameInput.value = currentName;
+    if (descriptionInput)
+        descriptionInput.value = currentDescription;
+});
+newCardAddBtn.addEventListener("click", () => {
+    newCardModal.open();
+});
