@@ -2,8 +2,8 @@
 import { popup } from "../utils/selectors.js";
 import { Popup } from "./Popup.js";
 export class PopupWithForm extends Popup {
-    handleFormSubmit;
     element;
+    handleFormSubmit;
     inputList;
     constructor(selector, handleFormSubmit) {
         super(selector);
@@ -26,7 +26,7 @@ export class PopupWithForm extends Popup {
         return formValues;
     }
     close() {
-        this.element.reset();
         super.close();
+        this.element.reset();
     }
 }

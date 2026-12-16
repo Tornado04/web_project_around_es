@@ -6,8 +6,8 @@ import { popup } from "../utils/selectors.js";
 import { Popup } from "./Popup.js";
 
 export class PopupWithForm extends Popup{
-    private handleFormSubmit: handleFormSubmit;
     private element!: HTMLFormElement;
+    private handleFormSubmit: handleFormSubmit
     private inputList: NodeListOf<HTMLInputElement>;
 
     constructor(selector: string, handleFormSubmit: handleFormSubmit){
@@ -29,15 +29,15 @@ export class PopupWithForm extends Popup{
     private getInputValues(): FormValues {
         const formValues: FormValues = {};
         this.inputList.forEach((input) => {
-        formValues[input.name] = input.value; 
+            formValues[input.name] = input.value; 
         });
 
         return formValues;
     }
 
     public close():void{
-        this.element.reset(); 
         super.close();
+        this.element.reset(); 
     }
 
 }
