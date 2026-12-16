@@ -20,7 +20,7 @@ export class Popup{
         document.removeEventListener("keydown", this.handleEscClose);
     }
 
-    private handleEscClose = (evt: KeyboardEvent):void => {
+    private handleEscClose(evt: KeyboardEvent):void{
         if (evt.key === "Escape") {
             this.close();
         }
