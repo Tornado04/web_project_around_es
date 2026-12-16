@@ -1,4 +1,4 @@
-import initialCards from "./data.js";
+/* import initialCards from "./data.js";
 import { setEventListeners, resetValidationForm } from "./validate.js";
 
 //DECLARACIÓN DE  VARIABLES QUE REF NODOS DE ELEMENTOS DEL DOM
@@ -148,3 +148,7 @@ initialCards.forEach((cardDataObject) => {
 
 setEventListeners(profileModal);
 setEventListeners(newCardModal);
+ */
+
+// Implementación index.ts
+

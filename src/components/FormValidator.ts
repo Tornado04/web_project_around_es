@@ -6,7 +6,6 @@ import type { FormValidationConfig } from "../types/types.js";
 export class FormValidator{
     private inputs: HTMLInputElement[];
     private submitButton: HTMLButtonElement;
-    // private validationEnabled: boolean = false;
     
     constructor(private validationConfig: FormValidationConfig, private form: HTMLFormElement){
         this.inputs = Array.from(form.querySelectorAll<HTMLInputElement>(validationConfig.inputSelector));

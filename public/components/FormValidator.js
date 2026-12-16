@@ -4,7 +4,6 @@ export class FormValidator {
     form;
     inputs;
     submitButton;
-    // private validationEnabled: boolean = false;
     constructor(validationConfig, form) {
         this.validationConfig = validationConfig;
         this.form = form;
