@@ -4,7 +4,7 @@
 import type { CardData } from "../types/types.js";
 import { card } from "../utils/selectors.js";
 
-type handleCardClick = (cardData: CardData)=>{};
+type handleCardClick = (cardData: CardData) => void;
 
 export class Card{
     private name: string;
@@ -22,7 +22,7 @@ export class Card{
 
     private getTemplate():HTMLElement{
         const cardTemplate = document.querySelector(this.selector) as HTMLTemplateElement;
-        const cardElement = cardTemplate.content.querySelector(".card")!.cloneNode(true) as HTMLElement;
+        const cardElement = cardTemplate.content.querySelector(card.selectors.card)!.cloneNode(true) as HTMLElement;
         return cardElement;
     }
 

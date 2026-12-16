@@ -149,5 +149,21 @@ initialCards.forEach((cardDataObject) => {
 setEventListeners(profileModal);
 setEventListeners(newCardModal);
  */
-export {};
 // Implementación index.ts
+import { card, popup } from "./utils/selectors.js";
+import { Section } from "./components/Section.js";
+import { initialCards } from "./utils/constants.js";
+import { Card } from "./components/Card.js";
+import { PopupWithImage } from "./components/PopupWithImage.js";
+const cardSection = new Section({
+    items: initialCards,
+    renderer: (cardData) => {
+        const cardElement = new Card(cardData, card.selectors.cardListTemplate, (cardData) => {
+            imagePopup.open(cardData);
+        });
+        cardSection.addItem(cardElement.generateCard());
+    }
+}, card.selectors.cardsListContainer);
+const imagePopup = new PopupWithImage(popup.selectors.imagePopup);
+imagePopup.setEventListeners();
+cardSection.renderItems();

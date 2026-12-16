@@ -8,8 +8,6 @@ export const defaultFormConfig = {
 };
 export const app = {
     selectors: {
-        cardsListContainer: ".cards__list",
-        cardListTemplate: "#card-list-templeate",
         editBtn: ".profile__edit-button",
         addBtn: ".profile__add-button",
     },
@@ -17,6 +15,9 @@ export const app = {
 };
 export const card = {
     selectors: {
+        card: ".card",
+        cardsListContainer: ".cards__list",
+        cardListTemplate: "#card-list-templeate",
         image: ".card__image",
         title: ".card__title",
         likeBtn: ".card__like-button",

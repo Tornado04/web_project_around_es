@@ -1,5 +1,5 @@
 // Clase Popup
-import { popup } from "../utils/selectors";
+import { popup } from "../utils/selectors.js";
 export class Popup {
     popup;
     constructor(selector) {

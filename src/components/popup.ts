@@ -1,7 +1,7 @@
 
 // Clase Popup
 
-import { popup } from "../utils/selectors";
+import { popup } from "../utils/selectors.js";
 
 export class Popup{
     protected popup!: HTMLElement;
