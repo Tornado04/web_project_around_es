@@ -13,11 +13,11 @@ export class Popup {
         this.popup.classList.remove(popup.classes.opened);
         document.removeEventListener("keydown", this.handleEscClose);
     }
-    handleEscClose(evt) {
+    handleEscClose = (evt) => {
         if (evt.key === "Escape") {
             this.close();
         }
-    }
+    };
     setEventListeners() {
         const popupCloseBtn = this.popup.querySelector(popup.selectors.closeBtn);
         popupCloseBtn.addEventListener("click", () => { this.close(); });

@@ -8,11 +8,7 @@ export class Section {
         this.renderer = renderer;
         this.container = document.querySelector(containerSelector);
     }
-    clear() {
-        this.container.innerHTML = "";
-    }
     renderItems() {
-        this.clear();
         this.items.forEach((item) => {
             this.renderer(item);
         });

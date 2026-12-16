@@ -11,14 +11,6 @@ export const defaultFormConfig: FormValidationConfig = {
   errorClass: "popup__error_visible"
 }
 
-export const app = {
-  selectors : {
-    editBtn : ".profile__edit-button",
-    addBtn : ".profile__add-button",
-  },
-  classes : {}
-}
-
 export const card = {
   selectors : {
     card: ".card",
@@ -38,6 +30,8 @@ export const popup = {
   selectors : {
     form: ".popup__form",
     inputs: ".popup__input",
+    editBtn : ".profile__edit-button",
+    addBtn : ".profile__add-button",
     closeBtn : ".popup__close",
     imagePopup : "#image-popup",
     image: ".popup__image",

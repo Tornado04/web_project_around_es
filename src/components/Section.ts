@@ -17,13 +17,7 @@ export class Section<T> {
     this.container = document.querySelector(containerSelector) as HTMLElement;
   }
 
-  private clear(): void {
-    this.container.innerHTML = "";
-  }
-
   public renderItems(): void {
-    this.clear();
-
     this.items.forEach((item) => {
       this.renderer(item);
     });
