@@ -1,1 +1,2 @@
+// Tipos e Interfaces
 export {};
