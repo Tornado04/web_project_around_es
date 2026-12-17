@@ -1,12 +1,12 @@
 // Implementación index.ts
-import { card, popup, defaultFormConfig } from "./utils/selectors.js";
-import { Section } from "./components/Section.js";
-import { initialCards, profileEditBtn, newCardAddBtn, profileModalInputName, profileModalInputDesc } from "./utils/constants.js";
 import { Card } from "./components/Card.js";
+import { Section } from "./components/Section.js";
 import { PopupWithImage } from "./components/PopupWithImage.js";
 import { PopupWithForm } from "./components/PopupWithForm.js";
 import { FormValidator } from "./components/FormValidator.js";
 import { UserInfo } from "./components/UserInfo.js";
+import { card, popup, defaultFormConfig } from "./utils/selectors.js";
+import { initialCards, profileEditBtn, newCardAddBtn, profileModalInputName, profileModalInputDesc } from "./utils/constants.js";
 const getNewCard = (cardData) => {
     const cardElement = new Card(cardData, card.selectors.cardListTemplate, (cardData) => { imagePopup.open(cardData); });
     return cardElement.generateCard();
