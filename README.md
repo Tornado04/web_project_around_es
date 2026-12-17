@@ -111,6 +111,12 @@ El archivo `tsconfig.json` contiene, entre otras, las siguientes configuraciones
 
 ## 🌐 Enlace al proyecto publicado
 
-Puedes visitar la versión publicada del proyecto a través de GitHub Pages:
+Puedes visitar la aplicación a través de GitHub Pages:
 
 [**Ver Around The U.S.**](https://tornado04.github.io/web_project_around_es/)
+
+## 🌐 Enlace al proyecto publicado
+
+Puedes visitar la versión publicada del proyecto a través de GitHub Pages:
+
+[**Ver Around The U.S.**](https://tornado04.github.io/web_project_around_es)
