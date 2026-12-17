@@ -19,6 +19,7 @@ export class PopupWithForm extends Popup{
 
     public setEventListeners(): void {
         this.element.addEventListener("submit", this.handleSubmit);
+        super.setEventListeners();
     }
 
     private handleSubmit = (evt: SubmitEvent): void => {

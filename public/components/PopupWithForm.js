@@ -13,6 +13,7 @@ export class PopupWithForm extends Popup {
     }
     setEventListeners() {
         this.element.addEventListener("submit", this.handleSubmit);
+        super.setEventListeners();
     }
     handleSubmit = (evt) => {
         evt.preventDefault();
