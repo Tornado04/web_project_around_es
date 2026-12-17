@@ -1,14 +1,16 @@
 
 // Tipos e Interfaces
 
-export type handleFormSubmit = (data: FormValues) =>void;
-
 export interface FormValidationConfig{
-    inputSelector: string,
-    submitButtonSelector: string,
-    inactiveButtonClass: string,
-    inputErrorClass: string,
-    errorClass: string
+    selectors: {
+        inputs: string,
+        submitButton: string
+    },
+    classes: {
+        inactiveButton: string,
+        inputError: string,
+        error: string
+    }
 }
 
 export interface FormValues {

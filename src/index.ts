@@ -48,10 +48,10 @@ const newCardModal = new PopupWithForm(
 });
 newCardModal.setEventListeners();
 
-const validationFormProfile = new FormValidator(defaultFormConfig, profileModal['element']);
+const validationFormProfile = new FormValidator(defaultFormConfig, profileModal['form']);
 validationFormProfile.enableValidation();
 
-const validationFormNewCard = new FormValidator(defaultFormConfig, newCardModal['element']);
+const validationFormNewCard = new FormValidator(defaultFormConfig, newCardModal['form']);
 validationFormNewCard.enableValidation();
 
 profileEditBtn.addEventListener("click", () => {

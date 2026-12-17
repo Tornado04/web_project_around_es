@@ -2,17 +2,17 @@
 import { popup } from "../utils/selectors.js";
 import { Popup } from "./Popup.js";
 export class PopupWithForm extends Popup {
-    element;
+    form;
     handleFormSubmit;
     inputList;
     constructor(selector, handleFormSubmit) {
         super(selector);
         this.handleFormSubmit = handleFormSubmit;
-        this.element = this.popup.querySelector(popup.selectors.form);
-        this.inputList = this.element.querySelectorAll(popup.selectors.inputs);
+        this.form = this.popup.querySelector(popup.selectors.form);
+        this.inputList = this.form.querySelectorAll(popup.selectors.inputs);
     }
     setEventListeners() {
-        this.element.addEventListener("submit", this.handleSubmit);
+        this.form.addEventListener("submit", this.handleSubmit);
         super.setEventListeners();
     }
     handleSubmit = (evt) => {
@@ -28,6 +28,6 @@ export class PopupWithForm extends Popup {
     }
     close() {
         super.close();
-        this.element.reset();
+        this.form.reset();
     }
 }

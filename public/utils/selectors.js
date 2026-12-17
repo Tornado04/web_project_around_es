@@ -1,10 +1,14 @@
 // Selectores
 export const defaultFormConfig = {
-    inputSelector: ".popup__input",
-    submitButtonSelector: ".popup__button",
-    inactiveButtonClass: "popup__button_disabled",
-    inputErrorClass: "popup__input_type_error",
-    errorClass: "popup__error_visible"
+    selectors: {
+        inputs: ".popup__input",
+        submitButton: ".popup__button"
+    },
+    classes: {
+        inactiveButton: "popup__button_disabled",
+        inputError: "popup__input_type_error",
+        error: "popup__error_visible"
+    }
 };
 export const card = {
     selectors: {

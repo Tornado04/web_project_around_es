@@ -6,8 +6,8 @@ import { popup } from "../utils/selectors.js";
 export class Popup{
     protected popup!: HTMLElement;
 
-    constructor(selector: string){
-        this.popup = document.querySelector(selector) as HTMLElement;
+    constructor(popupSelector: string){
+        this.popup = document.querySelector(popupSelector) as HTMLElement;
     }
 
     public open():void{
@@ -20,13 +20,13 @@ export class Popup{
         document.removeEventListener("keydown", this.handleEscClose);
     }
 
-    private handleEscClose = (evt: KeyboardEvent):void =>{
+    private handleEscClose = (evt: KeyboardEvent):void => {
         if (evt.key === "Escape") {
             this.close();
         }
     }
 
-    public setEventListeners():void{
+    public setEventListeners():void {
         const popupCloseBtn = this.popup.querySelector(popup.selectors.closeBtn) as HTMLButtonElement;        
         popupCloseBtn.addEventListener("click", () => {this.close()});        
         

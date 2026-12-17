@@ -14,19 +14,19 @@ export class Card{
     private handleCardClick: handleCardClick;
 
     constructor({name, link}: CardData, selector: string, handleCardClick: handleCardClick){
-        this.name = name!;
-        this.link = link!;
+        this.name = name || "Sin titulo";
+        this.link = link || "./images/placeholder.jpg";
         this.selector = selector;
         this.handleCardClick = handleCardClick;
     }
 
-    private getTemplate():HTMLElement{
+    private getTemplate():HTMLElement {
         const cardTemplate = document.querySelector(this.selector) as HTMLTemplateElement;
         const cardElement = cardTemplate.content.querySelector(card.selectors.card)!.cloneNode(true) as HTMLElement;
         return cardElement;
     }
 
-    public generateCard(): HTMLElement{
+    public generateCard():HTMLElement {
         this.element = this.getTemplate();
         this.setEventListeners();
 
@@ -39,7 +39,7 @@ export class Card{
         return this.element;
     }
 
-    private setEventListeners(): void{
+    private setEventListeners():void {
         const cardLikeBtn = this.element.querySelector(card.selectors.likeBtn) as HTMLButtonElement;
         const cardDeleteBtn = this.element.querySelector(card.selectors.deleteBtn) as HTMLButtonElement;
         const cardImageElement = this.element.querySelector(card.selectors.image) as HTMLImageElement;

@@ -1,14 +1,18 @@
 
 // Selectores
 
-import type { FormValidationConfig } from "../types/types.js";
+import type { FormValidationConfig } from "../types/types.js"
 
-export const defaultFormConfig: FormValidationConfig = {
-  inputSelector: ".popup__input",
-  submitButtonSelector: ".popup__button",
-  inactiveButtonClass: "popup__button_disabled",
-  inputErrorClass: "popup__input_type_error",
-  errorClass: "popup__error_visible"
+export const defaultFormConfig: FormValidationConfig= {
+  selectors: {
+    inputs: ".popup__input",
+    submitButton: ".popup__button"
+  },
+  classes: {
+    inactiveButton: "popup__button_disabled",
+    inputError: "popup__input_type_error",
+    error: "popup__error_visible"
+  }
 }
 
 export const card = {

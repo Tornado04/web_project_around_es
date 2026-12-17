@@ -1,24 +1,26 @@
 
 // Clase PopupWithForm
 
-import type { FormValues, handleFormSubmit } from "../types/types.js";
+import type { FormValues} from "../types/types.js";
 import { popup } from "../utils/selectors.js";
 import { Popup } from "./Popup.js";
 
+type handleFormSubmit = (data: FormValues) => void;
+
 export class PopupWithForm extends Popup{
-    private element!: HTMLFormElement;
+    private form!: HTMLFormElement;
     private handleFormSubmit: handleFormSubmit
     private inputList: NodeListOf<HTMLInputElement>;
 
     constructor(selector: string, handleFormSubmit: handleFormSubmit){
         super(selector);
         this.handleFormSubmit = handleFormSubmit;
-        this.element = this.popup.querySelector(popup.selectors.form) as HTMLFormElement;
-        this.inputList = this.element.querySelectorAll(popup.selectors.inputs);
+        this.form = this.popup.querySelector(popup.selectors.form) as HTMLFormElement;
+        this.inputList = this.form.querySelectorAll(popup.selectors.inputs);
     }
 
     public setEventListeners(): void {
-        this.element.addEventListener("submit", this.handleSubmit);
+        this.form.addEventListener("submit", this.handleSubmit);
         super.setEventListeners();
     }
 
@@ -36,9 +38,9 @@ export class PopupWithForm extends Popup{
         return formValues;
     }
 
-    public close():void{
+    public close():void {
         super.close();
-        this.element.reset(); 
+        this.form.reset(); 
     }
 
 }

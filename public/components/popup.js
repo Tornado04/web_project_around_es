@@ -2,8 +2,8 @@
 import { popup } from "../utils/selectors.js";
 export class Popup {
     popup;
-    constructor(selector) {
-        this.popup = document.querySelector(selector);
+    constructor(popupSelector) {
+        this.popup = document.querySelector(popupSelector);
     }
     open() {
         this.popup.classList.add(popup.classes.opened);

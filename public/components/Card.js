@@ -7,8 +7,8 @@ export class Card {
     element;
     handleCardClick;
     constructor({ name, link }, selector, handleCardClick) {
-        this.name = name;
-        this.link = link;
+        this.name = name || "Sin titulo";
+        this.link = link || "./images/placeholder.jpg";
         this.selector = selector;
         this.handleCardClick = handleCardClick;
     }

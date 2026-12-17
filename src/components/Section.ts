@@ -17,13 +17,13 @@ export class Section<T> {
     this.container = document.querySelector(containerSelector) as HTMLElement;
   }
 
-  public renderItems(): void {
+  public renderItems():void {
     this.items.forEach((item) => {
       this.renderer(item);
     });
   }
 
-  public addItem(element: HTMLElement): void {
+  public addItem(element: HTMLElement):void {
     this.container.prepend(element);
   }
 }
