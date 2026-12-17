@@ -40,6 +40,6 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "allowJs": true //Esto permitirá que el compilador procese tus archivos .js actuales junto con los nuevos archivos .ts sin romper el funcionamiento del proyecto.
+    "allowJs": true //Esto permitirá que el compilador procese tus archivos .js actuales junto con los nuevos archivos .ts
   }
 }
