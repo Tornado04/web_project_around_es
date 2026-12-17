@@ -1,19 +1,19 @@
 // Class UserInfo
 export class UserInfo {
-    name;
     title;
-    constructor({ name, title }) {
-        this.name = document.querySelector(name);
+    description;
+    constructor({ title, description }) {
         this.title = document.querySelector(title);
+        this.description = document.querySelector(description);
     }
     getUserInfo() {
         return {
-            name: this.name.textContent,
-            title: this.title.textContent
+            title: this.title.textContent,
+            description: this.description.textContent
         };
     }
-    setUserInfo({ name, title }) {
-        this.name.textContent = name;
+    setUserInfo({ title, description }) {
         this.title.textContent = title;
+        this.description.textContent = description;
     }
 }

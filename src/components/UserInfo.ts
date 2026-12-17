@@ -4,23 +4,23 @@
 import type {UserData} from "../types/types.js";
 
 export class UserInfo {
-    private name: HTMLElement;
     private title: HTMLElement;
+    private description: HTMLElement;
 
-    constructor({name, title}: UserData){
-        this.name = document.querySelector(name) as HTMLElement;
+    constructor({title, description}: UserData){
         this.title = document.querySelector(title) as HTMLElement;
+        this.description = document.querySelector(description) as HTMLElement;
     }
 
     public getUserInfo(): UserData {
         return {
-            name: this.name.textContent,
-            title: this.title.textContent
+            title: this.title.textContent,
+            description: this.description.textContent
         }
     }
 
-    public setUserInfo({name, title}: UserData): void {
-        this.name.textContent = name;
+    public setUserInfo({title, description}: UserData): void {
         this.title.textContent = title;
+        this.description.textContent = description;
     }
 }

@@ -1,9 +1,9 @@
 // Constantes
 import { popup } from "./selectors.js";
-export const profileTitle = document.querySelector(popup.selectors.profileTitle);
-export const profileDesc = document.querySelector(popup.selectors.profileDescription);
 export const profileEditBtn = document.querySelector(popup.selectors.editBtn);
 export const newCardAddBtn = document.querySelector(popup.selectors.addBtn);
+export const profileModalInputName = document.querySelector(popup.selectors.profileInputName);
+export const profileModalInputDesc = document.querySelector(popup.selectors.profileInputDesc);
 export const initialCards = [
     {
         name: "Valle de Yosemite",

@@ -21,8 +21,8 @@ export interface CardData{
 }
 
 export interface UserData{
-  name: string;
   title: string;
+  description: string;
 }
 
 
