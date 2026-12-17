@@ -1,4 +1,5 @@
 // Implementación index.ts
+// Importación de tipos y clases
 import { Card } from "./components/Card.js";
 import { Section } from "./components/Section.js";
 import { PopupWithImage } from "./components/PopupWithImage.js";
@@ -7,15 +8,16 @@ import { FormValidator } from "./components/FormValidator.js";
 import { UserInfo } from "./components/UserInfo.js";
 import { card, popup, defaultFormConfig } from "./utils/selectors.js";
 import { initialCards, profileEditBtn, newCardAddBtn, profileModalInputName, profileModalInputDesc } from "./utils/constants.js";
+// Instanciación de clases y configuración de eventos
+const imagePopup = new PopupWithImage(popup.selectors.imagePopup);
+imagePopup.setEventListeners();
+const userInfo = new UserInfo({ title: popup.selectors.profileTitle, description: popup.selectors.profileDescription });
 const getNewCard = (cardData) => {
     const cardElement = new Card(cardData, card.selectors.cardListTemplate, (cardData) => { imagePopup.open(cardData); });
     return cardElement.generateCard();
 };
 const cardSection = new Section({ items: initialCards, renderer: (cardData) => { cardSection.addItem(getNewCard(cardData)); } }, card.selectors.cardsListContainer);
 cardSection.renderItems();
-const imagePopup = new PopupWithImage(popup.selectors.imagePopup);
-imagePopup.setEventListeners();
-const userInfo = new UserInfo({ title: popup.selectors.profileTitle, description: popup.selectors.profileDescription });
 const profileModal = new PopupWithForm(popup.selectors.profilePopup, (formValues) => {
     userInfo.setUserInfo({ title: formValues.name, description: formValues.description });
     profileModal.close();
@@ -23,7 +25,7 @@ const profileModal = new PopupWithForm(popup.selectors.profilePopup, (formValues
 profileModal.setEventListeners();
 const newCardModal = new PopupWithForm(popup.selectors.newCardPopup, (formValues) => {
     const cardData = {
-        name: formValues?.['place-name'],
+        name: formValues['place-name'],
         link: formValues.link
     };
     cardSection.addItem(getNewCard(cardData));

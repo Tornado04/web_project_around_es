@@ -1,6 +1,7 @@
 
 // Implementación index.ts
 
+// Importación de tipos y clases
 import { Card } from "./components/Card.js";
 import { Section } from "./components/Section.js";
 import { PopupWithImage } from "./components/PopupWithImage.js";
@@ -22,6 +23,12 @@ import {
   profileModalInputName, 
   profileModalInputDesc} from "./utils/constants.js";
 
+// Instanciación de clases y configuración de eventos
+const imagePopup = new PopupWithImage(popup.selectors.imagePopup);
+imagePopup.setEventListeners();
+
+const userInfo = new UserInfo(
+  {title: popup.selectors.profileTitle, description: popup.selectors.profileDescription});
 
 const getNewCard = (cardData: CardData): HTMLElement => {
   const cardElement = new Card(
@@ -30,15 +37,10 @@ const getNewCard = (cardData: CardData): HTMLElement => {
 };
 
 const cardSection = new Section<CardData>(
-  {items: initialCards,renderer: (cardData) => {cardSection.addItem(getNewCard(cardData))}},
+  {items: initialCards, renderer: (cardData) => {cardSection.addItem(getNewCard(cardData))}},
   card.selectors.cardsListContainer
 );
 cardSection.renderItems();
-
-const imagePopup = new PopupWithImage(popup.selectors.imagePopup);
-imagePopup.setEventListeners();
-
-const userInfo = new UserInfo({title: popup.selectors.profileTitle, description: popup.selectors.profileDescription});
 
 const profileModal = new PopupWithForm(
   popup.selectors.profilePopup, 
@@ -52,7 +54,7 @@ const newCardModal = new PopupWithForm(
   popup.selectors.newCardPopup, 
   (formValues) => {
     const cardData: CardData = {
-      name: formValues?.['place-name']!,  
+      name: formValues['place-name']!,  
       link: formValues.link!
     };
     cardSection.addItem(getNewCard(cardData));
