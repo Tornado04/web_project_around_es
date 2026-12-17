@@ -17,8 +17,6 @@ const getNewCard = (cardData: CardData): HTMLElement => {
   return cardElement.generateCard();
 };
 
-const userInfo = new UserInfo({title: popup.selectors.profileTitle, description: popup.selectors.profileDescription});
-
 const cardSection = new Section<CardData>(
   {items: initialCards,renderer: (cardData) => {cardSection.addItem(getNewCard(cardData))}},
   card.selectors.cardsListContainer
@@ -27,6 +25,8 @@ cardSection.renderItems();
 
 const imagePopup = new PopupWithImage(popup.selectors.imagePopup);
 imagePopup.setEventListeners();
+
+const userInfo = new UserInfo({title: popup.selectors.profileTitle, description: popup.selectors.profileDescription});
 
 const profileModal = new PopupWithForm(
   popup.selectors.profilePopup, 
@@ -40,7 +40,7 @@ const newCardModal = new PopupWithForm(
   popup.selectors.newCardPopup, 
   (formValues) => {
     const cardData: CardData = {
-      name: formValues.name!,  
+      name: formValues?.['place-name']!,  
       link: formValues.link!
     };
     cardSection.addItem(getNewCard(cardData));
@@ -63,7 +63,7 @@ profileEditBtn.addEventListener("click", () => {
 });
 
 newCardAddBtn.addEventListener("click", () => {
-  //validationFormNewCard.resetValidationForm();
+  validationFormNewCard.resetValidationForm();
   newCardModal.open();
 }); 
 

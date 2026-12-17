@@ -14,8 +14,8 @@ export class Card{
     private handleCardClick: handleCardClick;
 
     constructor({name, link}: CardData, selector: string, handleCardClick: handleCardClick){
-        this.name = name;
-        this.link = link;
+        this.name = name!;
+        this.link = link!;
         this.selector = selector;
         this.handleCardClick = handleCardClick;
     }

@@ -16,8 +16,8 @@ export interface FormValues {
 }
 
 export interface CardData{
-    name: string;
-    link: string
+    name?: string;
+    link?: string
 }
 
 export interface UserData{
