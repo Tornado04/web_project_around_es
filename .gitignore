@@ -1,0 +1,2 @@
+/*ignorar los siguientes archivos y carpetas para tracking y commit*/
+.DS_Store

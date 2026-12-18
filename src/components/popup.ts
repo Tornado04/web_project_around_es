@@ -3,7 +3,7 @@
 
 import { popup } from "../utils/selectors.js";
 
-export class Popup{
+export abstract class Popup{
     protected popup!: HTMLElement;
 
     constructor(popupSelector: string){

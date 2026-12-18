@@ -53,20 +53,20 @@ web_project_around_es/
 │   └── vendor/
 │
 ├── src/
-    ├── components/
-        │   ├── FormValidator.ts
-        │   ├── Card.ts
-        │   ├── Section.ts
-        │   ├── Popup.ts
-        │   ├── PopupWithForm.ts
-        │   ├── PopupWithImage.ts
-        │   └── UserInfo.js
-    ├── types/
-        │   ├── types.ts
-    ├── utils/
-        │   ├── constants.ts
-        |   └── selectors.ts
-        └── index.ts
+|   ├── components/
+|   |   │   ├── FormValidator.ts
+|   |   │   ├── Card.ts
+|   |   │   ├── Section.ts
+|   |   │   ├── Popup.ts
+|   |   │   ├── PopupWithForm.ts
+|   |   │   ├── PopupWithImage.ts
+|   |   │   └── UserInfo.js
+|   ├── types/
+|   |   │   ├── types.ts
+|   └── utils/
+|   │      ├── constants.ts
+|   |      └── selectors.ts
+|   └── index.ts
 ├── tsconfig.json
 └── README.md
 ```

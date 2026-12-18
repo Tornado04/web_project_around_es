@@ -5,6 +5,7 @@ export const newCardAddBtn = document.querySelector(popup.selectors.addBtn);
 export const profileModalInputName = document.querySelector(popup.selectors.profileInputName);
 export const profileModalInputDesc = document.querySelector(popup.selectors.profileInputDesc);
 export const initialCards = [
+    {},
     {
         name: "Valle de Yosemite",
         link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_yosemite.jpg",
@@ -29,5 +30,4 @@ export const initialCards = [
         name: "Lago di Braies",
         link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_lago.jpg",
     },
-    {},
 ];
