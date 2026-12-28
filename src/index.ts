@@ -9,7 +9,7 @@ import { PopupWithForm } from "./components/PopupWithForm.js";
 import { FormValidator } from "./components/FormValidator.js";
 import { UserInfo } from "./components/UserInfo.js";
 
-import type { CardData } from "./types/types.js";
+import type { CardData, UserData } from "./types/types.js";
 
 import { 
   card, 
@@ -28,16 +28,21 @@ const imagePopup = new PopupWithImage(popup.selectors.imagePopup);
 imagePopup.setEventListeners();
 
 const userInfo = new UserInfo(
-  {title: popup.selectors.profileTitle, description: popup.selectors.profileDescription});
+  {title: popup.selectors.profileTitle, description: popup.selectors.profileDescription}
+);
 
 const getNewCard = (cardData: CardData): HTMLElement => {
   const cardElement = new Card(
-    cardData, card.selectors.cardListTemplate, (cardData) => {imagePopup.open(cardData)});
+    cardData, card.selectors.cardListTemplate, (cardData) => {imagePopup.open(cardData)}
+  );
   return cardElement.generateCard();
 };
 
 const cardSection = new Section<CardData>(
-  {items: initialCards, renderer: (cardData) => {cardSection.addItem(getNewCard(cardData))}},
+  {items: initialCards, renderer: (cardData) => {
+    cardSection.addItem(getNewCard(cardData))
+    }
+  },
   card.selectors.cardsListContainer
 );
 cardSection.renderItems();
@@ -69,7 +74,7 @@ const validationFormNewCard = new FormValidator(defaultFormConfig, newCardModal[
 validationFormNewCard.enableValidation();
 
 profileEditBtn.addEventListener("click", () => {
-  const userData = userInfo.getUserInfo();
+  const userData: UserData = userInfo.getUserInfo();
   profileModalInputName.value = userData.title;
   profileModalInputDesc.value = userData.description;
   validationFormProfile.resetValidationForm();
