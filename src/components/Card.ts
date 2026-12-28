@@ -1,23 +1,36 @@
 
 // Clase Card
 
-import type { CardFormData } from "../types/types.js";
+import type { CardData } from "../types/types.js";
 import { card } from "../utils/selectors.js";
 
-type handleCardClick = (cardData: CardFormData) => void;
+type handleCardClick = (cardData: CardData) => void;
+type handleLikeClick = (cardData: CardData) => Promise<CardData>;
+type handleDeleteClick = (
+    cardData: CardData,
+    removeCard: () => void,
+) => void;
 
 export class Card{
-    private name: string;
-    private link: string;
+    private cardData: CardData;
     private selector: string;
     private element!: HTMLElement;
     private handleCardClick: handleCardClick;
+    private handleLikeClick: handleLikeClick;
+    private handleDeleteClick: handleDeleteClick;
 
-    constructor({name, link}: CardFormData, selector: string, handleCardClick: handleCardClick){
-        this.name = name || "Sin titulo";
-        this.link = link || "./images/placeholder.jpg";
+    constructor(
+        cardData: CardData,
+        selector: string,
+        handleCardClick: handleCardClick,
+        handleLikeClick: handleLikeClick,
+        handleDeleteClick: handleDeleteClick,
+    ){
+        this.cardData = cardData;
         this.selector = selector;
         this.handleCardClick = handleCardClick;
+        this.handleLikeClick = handleLikeClick;
+        this.handleDeleteClick = handleDeleteClick;
     }
 
     private getTemplate():HTMLElement {
@@ -32,9 +45,9 @@ export class Card{
 
         const cardImageElement = this.element.querySelector(card.selectors.image) as HTMLImageElement;
         const cardTitleElement = this.element.querySelector(card.selectors.title) as HTMLElement;
-        cardImageElement.src = this.link;
-        cardImageElement.alt = this.name;
-        cardTitleElement.textContent = this.name;
+        cardImageElement.src = this.cardData.link;
+        cardImageElement.alt = this.cardData.name;
+        cardTitleElement.textContent = this.cardData.name;
 
         return this.element;
     }
@@ -44,16 +57,30 @@ export class Card{
         const cardDeleteBtn = this.element.querySelector(card.selectors.deleteBtn) as HTMLButtonElement;
         const cardImageElement = this.element.querySelector(card.selectors.image) as HTMLImageElement;
 
-        cardLikeBtn.addEventListener("click", () => {
-            cardLikeBtn.classList.toggle(card.classes.liked);
+        cardLikeBtn.classList.toggle(card.classes.liked, this.cardData.isLiked);
+
+        cardLikeBtn.addEventListener("click", async () => {
+            cardLikeBtn.disabled = true;
+
+            try {
+                this.cardData = await this.handleLikeClick(this.cardData);
+                cardLikeBtn.classList.toggle(card.classes.liked, this.cardData.isLiked);
+            } catch (error) {
+                console.error("No se pudo actualizar el me gusta:", error);
+            } finally {
+                cardLikeBtn.disabled = false;
+            }
         });
 
         cardDeleteBtn.addEventListener("click", () => {
-            this.element.remove();
+            this.handleDeleteClick(
+                this.cardData,
+                () => this.element.remove(),
+            );
         });
 
         cardImageElement.addEventListener("click", () => {
-            this.handleCardClick({name : this.name,link : this.link});
+            this.handleCardClick(this.cardData);
         });
     }
 }

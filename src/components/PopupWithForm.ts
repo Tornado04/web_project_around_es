@@ -11,12 +11,16 @@ export class PopupWithForm extends Popup{
     private form!: HTMLFormElement;
     private handleFormSubmit: handleFormSubmit
     private inputList: NodeListOf<HTMLInputElement>;
+    private submitButton: HTMLButtonElement;
+    private submitButtonText: string;
 
     constructor(selector: string, handleFormSubmit: handleFormSubmit){
         super(selector);
         this.handleFormSubmit = handleFormSubmit;
         this.form = this.popup.querySelector(popup.selectors.form) as HTMLFormElement;
         this.inputList = this.form.querySelectorAll(popup.selectors.inputs);
+        this.submitButton = this.form.querySelector(popup.selectors.saveBtn) as HTMLButtonElement;
+        this.submitButtonText = this.submitButton.textContent ?? "";
     }
 
     public setEventListeners(): void {
@@ -36,6 +40,14 @@ export class PopupWithForm extends Popup{
         });
 
         return formValues;
+    }
+
+    public setSubmitButtonLoading(isLoading: boolean): void {
+        this.submitButton.textContent = isLoading
+            ? "Guardando..."
+            : this.submitButtonText;
+        this.submitButton.disabled = isLoading;
+        this.submitButton.classList.toggle("popup__button_disabled", isLoading);
     }
 
     public close():void {
