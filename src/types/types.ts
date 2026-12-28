@@ -17,12 +17,12 @@ export interface FormValues {
   [key: string]: string; 
 }
 
-export interface CardData{
+export interface CardFormData{
     name?: string;
     link?: string
 }
 
-export interface UserData{
+export interface UserFormData{
   title: string;
   description: string;
 }

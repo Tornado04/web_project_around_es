@@ -1,7 +1,7 @@
 
 // Clase PopupWithImage
 
-import type { CardData } from "../types/types.js";
+import type { CardFormData } from "../types/types.js";
 import { popup } from "../utils/selectors.js";
 import { Popup } from "./Popup.js";
 
@@ -15,7 +15,7 @@ export class PopupWithImage extends Popup{
         this.caption = this.popup.querySelector(popup.selectors.imageCaption) as HTMLElement;
     }
 
-    public open(carData?: CardData): void {        
+    public open(carData?: CardFormData): void {        
         this.image.alt = carData?.name || "Sin título";
         this.caption.textContent = carData?.name || "Sin título";
         this.image.src = carData?.link || "./images/placeholder.jpg";

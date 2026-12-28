@@ -1,10 +1,10 @@
 
 // Clase Card
 
-import type { CardData } from "../types/types.js";
+import type { CardFormData } from "../types/types.js";
 import { card } from "../utils/selectors.js";
 
-type handleCardClick = (cardData: CardData) => void;
+type handleCardClick = (cardData: CardFormData) => void;
 
 export class Card{
     private name: string;
@@ -13,7 +13,7 @@ export class Card{
     private element!: HTMLElement;
     private handleCardClick: handleCardClick;
 
-    constructor({name, link}: CardData, selector: string, handleCardClick: handleCardClick){
+    constructor({name, link}: CardFormData, selector: string, handleCardClick: handleCardClick){
         this.name = name || "Sin titulo";
         this.link = link || "./images/placeholder.jpg";
         this.selector = selector;
