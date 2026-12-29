@@ -54,25 +54,6 @@
   background-position: center;
 }
 
-.profile__avatar-edit-button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.7) url("../images/edit-icon.svg") center no-repeat;
-  background-size: 26px;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.profile__avatar-container:hover .profile__avatar-edit-button,
-.profile__avatar-edit-button:focus-visible {
-  opacity: 1;
-}
-
 .profile__add-button {
   width: 150px;
   height: 50px;
@@ -103,6 +84,25 @@
 
 .profile__edit-button:hover {
   opacity: 0.6;
+}
+
+.profile__avatar-edit-button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7) url("../images/edit-icon.svg") center no-repeat;
+  background-size: 26px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.profile__avatar-edit-button:hover,
+.profile__avatar-edit-button:focus-visible {
+  opacity: 1;
 }
 
 @media screen and (max-width: 959px) {

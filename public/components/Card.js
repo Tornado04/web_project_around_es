@@ -1,16 +1,18 @@
 // Clase Card
 import { card } from "../utils/selectors.js";
 export class Card {
-    name;
-    link;
+    cardData;
     selector;
     element;
     handleCardClick;
-    constructor({ name, link }, selector, handleCardClick) {
-        this.name = name || "Sin titulo";
-        this.link = link || "./images/placeholder.jpg";
+    handleLikeClick;
+    handleDeleteClick;
+    constructor(cardData, selector, handleCardClick, handleLikeClick, handleDeleteClick) {
+        this.cardData = cardData;
         this.selector = selector;
         this.handleCardClick = handleCardClick;
+        this.handleLikeClick = handleLikeClick;
+        this.handleDeleteClick = handleDeleteClick;
     }
     getTemplate() {
         const cardTemplate = document.querySelector(this.selector);
@@ -22,23 +24,34 @@ export class Card {
         this.setEventListeners();
         const cardImageElement = this.element.querySelector(card.selectors.image);
         const cardTitleElement = this.element.querySelector(card.selectors.title);
-        cardImageElement.src = this.link;
-        cardImageElement.alt = this.name;
-        cardTitleElement.textContent = this.name;
+        cardImageElement.src = this.cardData.link;
+        cardImageElement.alt = this.cardData.name;
+        cardTitleElement.textContent = this.cardData.name;
         return this.element;
     }
     setEventListeners() {
         const cardLikeBtn = this.element.querySelector(card.selectors.likeBtn);
         const cardDeleteBtn = this.element.querySelector(card.selectors.deleteBtn);
         const cardImageElement = this.element.querySelector(card.selectors.image);
-        cardLikeBtn.addEventListener("click", () => {
-            cardLikeBtn.classList.toggle(card.classes.liked);
+        cardLikeBtn.classList.toggle(card.classes.liked, this.cardData.isLiked);
+        cardLikeBtn.addEventListener("click", async () => {
+            cardLikeBtn.disabled = true;
+            try {
+                this.cardData = await this.handleLikeClick(this.cardData);
+                cardLikeBtn.classList.toggle(card.classes.liked, this.cardData.isLiked);
+            }
+            catch (error) {
+                console.error("No se pudo actualizar el me gusta:", error);
+            }
+            finally {
+                cardLikeBtn.disabled = false;
+            }
         });
         cardDeleteBtn.addEventListener("click", () => {
-            this.element.remove();
+            this.handleDeleteClick(this.cardData, () => this.element.remove());
         });
         cardImageElement.addEventListener("click", () => {
-            this.handleCardClick({ name: this.name, link: this.link });
+            this.handleCardClick(this.cardData);
         });
     }
 }
